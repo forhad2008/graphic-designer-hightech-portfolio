@@ -243,19 +243,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection: propA
                 </button>
 
                 {activeDropdown === 'work' && (
-                  <div className="absolute top-full left-0 mt-2 w-72 liquid-glass-card rounded-2xl p-2.5 shadow-2xl animate-fadeIn z-50">
+                  <div className="absolute top-full left-0 mt-2.5 w-76 bg-[#06040d]/95 backdrop-blur-2xl rounded-2xl p-3 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_30px_rgba(207,48,170,0.2)] border border-white/15 animate-fadeIn z-50">
                     <div className="space-y-1">
                       {portfolioCategories.map((cat, i) => (
                         <button
                           key={i}
                           onClick={() => handleLinkClick(cat.sectionId)}
-                          className="w-full text-left p-2 rounded-xl hover:bg-white/10 transition-all flex items-center justify-between cursor-pointer group"
+                          className="w-full text-left p-2.5 rounded-xl hover:bg-white/10 transition-all flex items-center justify-between cursor-pointer group"
                         >
                           <div>
-                            <div className="text-xs font-semibold text-white group-hover:text-[#dfa2da] transition-colors">{cat.label}</div>
-                            <div className="text-[10px] text-slate-400">{cat.desc}</div>
+                            <div className="text-xs font-bold text-white group-hover:text-[#dfa2da] transition-colors">{cat.label}</div>
+                            <div className="text-[10px] text-slate-400 mt-0.5">{cat.desc}</div>
                           </div>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#dfa2da] transition-colors" />
+                          <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#dfa2da] transition-colors" />
                         </button>
                       ))}
                     </div>
