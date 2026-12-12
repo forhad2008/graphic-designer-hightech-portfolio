@@ -29,21 +29,19 @@ export const AiAssistantSection: React.FC = () => {
   const messagesBottomRef = useRef<HTMLDivElement>(null);
   const latestAssistantMsgRef = useRef<HTMLDivElement>(null);
 
-  // Reliable, smooth auto-scroll inside the chat container
+  // Reliable, smooth auto-scroll to the latest assistant answer
   const scrollToReply = (behavior: ScrollBehavior = 'smooth') => {
     if (!chatContainerRef.current) return;
     const container = chatContainerRef.current;
     const lastMsg = messages[messages.length - 1];
 
-    if (lastMsg?.role === 'assistant' && latestAssistantMsgRef.current && messages.length > 1) {
-      // Smoothly scroll container to the start of the assistant's reply so user can read immediately
-      const offsetTop = latestAssistantMsgRef.current.offsetTop;
+    if (lastMsg?.role === 'assistant' && latestAssistantMsgRef.current) {
+      const topPos = latestAssistantMsgRef.current.offsetTop;
       container.scrollTo({
-        top: Math.max(0, offsetTop - 12),
+        top: Math.max(0, topPos - 16),
         behavior
       });
     } else {
-      // Scroll to bottom (e.g., when user sends a message or during loading)
       container.scrollTo({
         top: container.scrollHeight,
         behavior

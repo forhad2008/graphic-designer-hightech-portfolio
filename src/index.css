@@ -134,47 +134,7 @@
   isolation: isolate;
 }
 
-.animated-border::after,
-.animated-border-flow::after,
-[data-round-icon="true"]::after,
-.neu-3d-card::after,
-.neu-raised::after,
-.neu-3d-raised-lg::after,
-.neu-raised-sm::after,
-.neu-3d-raised-sm::after,
-.neu-raised-interactive::after,
-.neu-3d-interactive::after,
-.neu-3d-btn::after,
-.neu-3d-btn-primary::after,
-.neu-btn-primary::after,
-.liquid-glass-btn::after,
-.liquid-glass-pill::after,
-.liquid-glass-card::after,
-.liquid-glass::after,
-.neu-inset::after,
-.neu-3d-inset::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--border-angle),
-    #cf30aa 0%,
-    #dfa2da 20%,
-    #402fb5 45%,
-    #a099d8 70%,
-    #cf30aa 100%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: borderAngleRotate 3s linear infinite;
-  pointer-events: none;
-  z-index: 25;
-  opacity: 1;
-  transition: opacity 0.3s ease, padding 0.2s ease;
-}
+/* Animated border overlays removed per user request */
 
 /* Enhanced Hover Pulse and Speedup for Interactive Elements */
 [data-round-icon="true"]:hover::after,
