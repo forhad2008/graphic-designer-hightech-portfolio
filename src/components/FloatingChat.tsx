@@ -34,14 +34,24 @@ export const FloatingChat: React.FC = () => {
 
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_ASSISTANT_MESSAGE]);
 
-  // Reliable, smooth auto-scroll to bottom of chat drawer
+  // Reliable, smooth auto-scroll to the top of the latest assistant answer
   const scrollToReply = (behavior: ScrollBehavior = 'smooth') => {
     if (!chatScrollContainerRef.current) return;
     const container = chatScrollContainerRef.current;
-    container.scrollTo({
-      top: container.scrollHeight,
-      behavior
-    });
+    const lastMsg = messages[messages.length - 1];
+
+    if (lastMsg?.role === 'assistant' && latestAssistantMsgRef.current) {
+      const topPos = latestAssistantMsgRef.current.offsetTop;
+      container.scrollTo({
+        top: Math.max(0, topPos - 10),
+        behavior
+      });
+    } else {
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior
+      });
+    }
   };
 
   // Hide floating chat button when scrolled to the on-page AI Assistant section to prevent clutter and overlap

@@ -29,7 +29,7 @@ export const AiAssistantSection: React.FC = () => {
   const messagesBottomRef = useRef<HTMLDivElement>(null);
   const latestAssistantMsgRef = useRef<HTMLDivElement>(null);
 
-  // Reliable, smooth auto-scroll to the latest assistant answer
+  // Reliable, smooth auto-scroll to the top of the latest assistant answer
   const scrollToReply = (behavior: ScrollBehavior = 'smooth') => {
     if (!chatContainerRef.current) return;
     const container = chatContainerRef.current;
@@ -38,7 +38,7 @@ export const AiAssistantSection: React.FC = () => {
     if (lastMsg?.role === 'assistant' && latestAssistantMsgRef.current) {
       const topPos = latestAssistantMsgRef.current.offsetTop;
       container.scrollTo({
-        top: Math.max(0, topPos - 16),
+        top: Math.max(0, topPos - 12),
         behavior
       });
     } else {
